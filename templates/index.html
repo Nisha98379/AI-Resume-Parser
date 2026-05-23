@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Matcher</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            margin: 50px auto;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🤖 AI Resume Matcher</h2>
+
+    <form action="/match" method="post" enctype="multipart/form-data">
+        <input type="file" name="resume" required><br><br>
+
+        <textarea name="job_desc" rows="6" placeholder="Paste Job Description..." required></textarea><br><br>
+
+        <button type="submit">Match Resume</button>
+    </form>
+
+    {% if score is not none %}
+        <div class="result">
+            🎯 Match Score: {{score}}%
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
